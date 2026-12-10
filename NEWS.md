@@ -1,3 +1,6 @@
+# iglu 4.5.5
+* Fixed bug in internal auc_single() function stacking days incorrectly
+
 # iglu 4.5.4
 * Add facet_wrap functionality to plot_ranges, minor improvements to lasagna plots
 
