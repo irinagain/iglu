@@ -56,7 +56,7 @@ auc <- function (data, tz = "") {
     out = data %>%
       # this part tidies up the data into 2 columns: day and gl
       dplyr::reframe(
-        day = rep(data_ip[[2]], 1440/dt0),
+        day = rep(data_ip[[2]], each = 1440/dt0),
         # the interpolated glucose is input as a vector
         gl = as.vector(t(data_ip[[1]]))
       ) %>%
