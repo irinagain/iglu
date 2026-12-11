@@ -142,7 +142,7 @@ meal_metrics(example_data_hall, example_meals_hall)
 #>  6 1636-69-114  NA                  NA      NA       NA   NA    
 #>  7 1636-70-1005 NA                  NA      NA       NA   NA    
 #>  8 1636-70-1010 NA                  NA      NA       NA   NA    
-#>  9 2133-004     2016-09-23 10:10:00 CF 1    87.8     80    0.362
-#> 10 2133-004     2016-09-27 09:40:00 PB 1    NA       NA   NA    
+#>  9 2133-004     2016-09-23 15:10:00 CF 1    87.8     80    0.362
+#> 10 2133-004     2016-09-27 14:40:00 PB 1    NA       NA   NA    
 #> # ℹ 15 more rows
 ```

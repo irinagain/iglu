@@ -80,7 +80,7 @@ calculate_sleep_wake(example_data_1_subject, sd_glu, calculate = "sleep")
 #> # A tibble: 1 × 2
 #>   id           SD
 #>   <fct>     <dbl>
-#> 1 Subject 1  25.4
+#> 1 Subject 1  33.9
 
 data(example_data_5_subject)
 calculate_sleep_wake(example_data_5_subject, cogi, targets = c(80, 150),
@@ -88,21 +88,21 @@ weights = c(.3,.2,.5), calculate = "wake")
 #> # A tibble: 5 × 2
 #>   id         COGI
 #>   <fct>     <dbl>
-#> 1 Subject 1  82.4
-#> 2 Subject 2  52.5
-#> 3 Subject 3  69.6
-#> 4 Subject 4  82.9
-#> 5 Subject 5  56.0
+#> 1 Subject 1  85.5
+#> 2 Subject 2  55.7
+#> 3 Subject 3  74.4
+#> 4 Subject 4  85.2
+#> 5 Subject 5  59.9
 calculate_sleep_wake(example_data_5_subject, sd_measures, sleep_start = 2,
 sleep_end = 8, calculate = "both")
 #> # A tibble: 5 × 13
 #>   id        `SDw sleep` `SDhhmm sleep` `SDwsh sleep` `SDdm sleep` `SDb sleep`
 #>   <fct>           <dbl>          <dbl>         <dbl>        <dbl>       <dbl>
-#> 1 Subject 1        10.2           3.04          3.15         21.3        23.9
-#> 2 Subject 2        18.9          12.8           6.22         41.9        43.6
-#> 3 Subject 3        17.6           9.99          4.86         20.1        32.7
-#> 4 Subject 4        10.8           3.98          3.43         12.2        17.3
-#> 5 Subject 5        28.1          13.3           5.88         29.4        38.4
+#> 1 Subject 1        19.5           9.29          5.88         20.2        28.0
+#> 2 Subject 2        28.0          11.4           8.05         53.6        53.8
+#> 3 Subject 3        27.5          11.1           7.80         49.3        50.5
+#> 4 Subject 4        19.2           3.56          5.63         21.8        28.9
+#> 5 Subject 5        40.2          19.0          10.5          34.9        57.6
 #> # ℹ 7 more variables: `SDbdm sleep` <dbl>, `SDw wake` <dbl>,
 #> #   `SDhhmm wake` <dbl>, `SDwsh wake` <dbl>, `SDdm wake` <dbl>,
 #> #   `SDb wake` <dbl>, `SDbdm wake` <dbl>

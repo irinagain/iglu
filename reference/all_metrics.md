@@ -97,7 +97,7 @@ all_metrics(example_data_1_subject)
 #> # A tibble: 1 × 62
 #>   id         ADRR  COGI    CV  eA1C hypo_lv1 hypo_lv2 hypo_extended hyper_lv1
 #>   <fct>     <dbl> <dbl> <dbl> <dbl>    <dbl>    <dbl>         <dbl>     <dbl>
-#> 1 Subject 1  15.1  93.0  26.9  5.94   0.0899        0             0      1.44
+#> 1 Subject 1  15.2  93.0  26.9  5.94   0.0899        0             0      1.44
 #> # ℹ 53 more variables: hyper_lv2 <dbl>, hypo_lv1_excl <dbl>,
 #> #   hyper_lv1_excl <dbl>, GMI <dbl>, GRI <dbl>, GRADE <dbl>, GRADE_eugly <dbl>,
 #> #   GRADE_hyper <dbl>, GRADE_hypo <dbl>, HBGI <dbl>, LBGI <dbl>,

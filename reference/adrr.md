@@ -46,16 +46,16 @@ adrr(example_data_1_subject)
 #> # A tibble: 1 × 2
 #>   id         ADRR
 #>   <fct>     <dbl>
-#> 1 Subject 1  15.1
+#> 1 Subject 1  15.2
 
 data(example_data_5_subject)
 adrr(example_data_5_subject)
 #> # A tibble: 5 × 2
 #>   id         ADRR
 #>   <fct>     <dbl>
-#> 1 Subject 1  15.1
-#> 2 Subject 2  33.9
-#> 3 Subject 3  28.3
-#> 4 Subject 4  13.8
-#> 5 Subject 5  35.8
+#> 1 Subject 1  15.2
+#> 2 Subject 2  34.6
+#> 3 Subject 3  24.8
+#> 4 Subject 4  15.5
+#> 5 Subject 5  35.4
 ```

@@ -77,16 +77,16 @@ dim(example_data_1_subject)
 str(example_data_1_subject)
 #> 'data.frame':    2915 obs. of  3 variables:
 #>  $ id  : Factor w/ 1 level "Subject 1": 1 1 1 1 1 1 1 1 1 1 ...
-#>  $ time: POSIXct, format: "2015-06-06 16:50:27" "2015-06-06 17:05:27" ...
+#>  $ time: POSIXct, format: "2015-06-06 21:50:27" "2015-06-06 22:05:27" ...
 #>  $ gl  : int  153 137 128 121 120 138 155 159 154 152 ...
 head(example_data_1_subject)
 #>          id                time  gl
-#> 1 Subject 1 2015-06-06 16:50:27 153
-#> 2 Subject 1 2015-06-06 17:05:27 137
-#> 3 Subject 1 2015-06-06 17:10:27 128
-#> 4 Subject 1 2015-06-06 17:15:28 121
-#> 5 Subject 1 2015-06-06 17:25:27 120
-#> 6 Subject 1 2015-06-06 17:45:27 138
+#> 1 Subject 1 2015-06-06 21:50:27 153
+#> 2 Subject 1 2015-06-06 22:05:27 137
+#> 3 Subject 1 2015-06-06 22:10:27 128
+#> 4 Subject 1 2015-06-06 22:15:28 121
+#> 5 Subject 1 2015-06-06 22:25:27 120
+#> 6 Subject 1 2015-06-06 22:45:27 138
 ```
 
 ### Example data for 5 subjects
@@ -110,7 +110,7 @@ dim(example_data_5_subject)
 str(example_data_5_subject)
 #> 'data.frame':    13866 obs. of  3 variables:
 #>  $ id  : Factor w/ 5 levels "Subject 1","Subject 2",..: 1 1 1 1 1 1 1 1 1 1 ...
-#>  $ time: POSIXct, format: "2015-06-06 16:50:27" "2015-06-06 17:05:27" ...
+#>  $ time: POSIXct, format: "2015-06-06 21:50:27" "2015-06-06 22:05:27" ...
 #>  $ gl  : int  153 137 128 121 120 138 155 159 154 152 ...
 ```
 
@@ -423,7 +423,7 @@ calculate_sleep_wake(example_data_1_subject, sd_glu, calculate = "sleep")
 #> # A tibble: 1 × 2
 #>   id           SD
 #>   <fct>     <dbl>
-#> 1 Subject 1  25.4
+#> 1 Subject 1  33.9
 ```
 
 A custom time period can be defined with the sleep_start and sleep_end
@@ -439,11 +439,11 @@ calculate_sleep_wake(example_data_5_subject, sd_measures, sleep_start = 2, sleep
 #> # A tibble: 5 × 7
 #>   id          SDw SDhhmm SDwsh  SDdm   SDb SDbdm
 #>   <fct>     <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl>
-#> 1 Subject 1  10.2   3.04  3.15  21.3  23.9  12.2
-#> 2 Subject 2  18.9  12.8   6.22  41.9  43.6  18.2
-#> 3 Subject 3  17.6   9.99  4.86  20.1  32.7  26.8
-#> 4 Subject 4  10.8   3.98  3.43  12.2  17.3  12.0
-#> 5 Subject 5  28.1  13.3   5.88  29.4  38.4  27.2
+#> 1 Subject 1  19.5   9.29  5.88  20.2  28.0  20.9
+#> 2 Subject 2  28.0  11.4   8.05  53.6  53.8  30.5
+#> 3 Subject 3  27.5  11.1   7.80  49.3  50.5  34.0
+#> 4 Subject 4  19.2   3.56  5.63  21.8  28.9  21.1
+#> 5 Subject 5  40.2  19.0  10.5   34.9  57.6  43.3
 ```
 
 There is an option to calculate for either sleep, wake, or both periods.
@@ -458,11 +458,11 @@ calculate_sleep_wake(example_data_5_subject, grade, sleep_start = 23, sleep_end 
 #> # A tibble: 5 × 2
 #>   id        GRADE
 #>   <fct>     <dbl>
-#> 1 Subject 1  4.44
-#> 2 Subject 2 15.5 
-#> 3 Subject 3  7.28
-#> 4 Subject 4  3.51
-#> 5 Subject 5 11.7
+#> 1 Subject 1  3.09
+#> 2 Subject 2 14.0 
+#> 3 Subject 3  6.89
+#> 4 Subject 4  3.74
+#> 5 Subject 5  9.73
 ```
 
 To calculate for sleep and wake periods separately and return both of
@@ -475,11 +475,11 @@ calculate_sleep_wake(example_data_5_subject, gmi, calculate = "both")
 #> # A tibble: 5 × 3
 #>   id        `GMI sleep` `GMI wake`
 #>   <fct>           <dbl>      <dbl>
-#> 1 Subject 1        5.97       6.41
-#> 2 Subject 2        8.58       8.52
-#> 3 Subject 3        7.05       6.98
-#> 4 Subject 4        6.70       6.31
-#> 5 Subject 5        6.94       7.69
+#> 1 Subject 1        6.36       6.24
+#> 2 Subject 2        9.23       8.28
+#> 3 Subject 3        7.24       6.90
+#> 4 Subject 4        6.56       6.36
+#> 5 Subject 5        7.77       7.38
 ```
 
 Custom parameters can still be passed to the applied function. Any
@@ -493,11 +493,11 @@ calculate_sleep_wake(example_data_5_subject, cogi, calculate = "sleep", targets 
 #> # A tibble: 5 × 2
 #>   id         COGI
 #>   <fct>     <dbl>
-#> 1 Subject 1  91.5
-#> 2 Subject 2  52.4
-#> 3 Subject 3  77.8
-#> 4 Subject 4  89.4
-#> 5 Subject 5  63.9
+#> 1 Subject 1  81.8
+#> 2 Subject 2  50.5
+#> 3 Subject 3  66.2
+#> 4 Subject 4  80.4
+#> 5 Subject 5  50.8
 ```
 
 All of these options can be combined
@@ -508,11 +508,11 @@ calculate_sleep_wake(example_data_5_subject, grade_eugly, sleep_start = 1, sleep
 #> # A tibble: 5 × 3
 #>   id        `GRADE_eugly sleep` `GRADE_eugly wake`
 #>   <fct>                   <dbl>              <dbl>
-#> 1 Subject 1               59.0               31.0 
-#> 2 Subject 2                1.32               1.38
-#> 3 Subject 3               41.0               21.6 
-#> 4 Subject 4               55.7               37.4 
-#> 5 Subject 5               25.3                6.99
+#> 1 Subject 1              42.3                36.8 
+#> 2 Subject 2               0.690               1.85
+#> 3 Subject 3              27.0                27.2 
+#> 4 Subject 4              38.4                49.7 
+#> 5 Subject 5               8.95               12.4
 ```
 
 ## Visualizations
