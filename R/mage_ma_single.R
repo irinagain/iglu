@@ -266,9 +266,9 @@ mage_ma_single <- function(data,
   # 1.2 Generate grid times by starting from day one and cumulatively summing
   # > replicate dt0 by number of measurements (total minutes/dt0)
   time_ip =  day_one + lubridate::minutes(
-    cumsum(
-      rep(data_ip$dt0, ndays * 24 * 60 /data_ip$dt0)
-    )
+    c(0, cumsum(
+      rep(data_ip$dt0, (ndays * 24 * 60 /data_ip$dt0) - 1)
+    ))
   )
 
   # 1.3 Recalculate short_ma and long_ma because short and long are based on 5 minutes originally

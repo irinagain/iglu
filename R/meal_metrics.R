@@ -87,9 +87,9 @@ meal_metrics_single <- function (data, mealtimes, before_win, after_win,
     day_one = lubridate::as_datetime(data_ip[[2]][1], tz = data_tz)
     ndays = length(data_ip[[2]])
     # generate grid times by starting from day one and cumulatively summing
-    time_ip =  day_one + lubridate::minutes(cumsum(
+    time_ip =  day_one + lubridate::minutes(c(0, cumsum(
       # replicate dt0 by number of measurements (total minutes/dt0)
-      rep(data_ip$dt0, ndays * 24 * 60 /data_ip$dt0)))
+      rep(data_ip$dt0, (ndays * 24 * 60 /data_ip$dt0) - 1))))
     # change data into id, interpolated times, interpolated glucose (t to get rowwise)
     data <- data %>%
       dplyr::reframe(id = id[1], time = time_ip, gl = as.vector(t(data_ip$gd2d))) %>%
