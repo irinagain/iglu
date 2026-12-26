@@ -166,9 +166,9 @@ episode_single = function(data, lv1_hypo, lv2_hypo, lv1_hyper, lv2_hyper,
   day_one = as.POSIXct(data_ip[[2]][1], tz = tz)
   ndays = length(data_ip[[2]])
   # generate grid times by starting from day one and cumulatively summing
-  time_ip =  day_one + cumsum(
+  time_ip =  day_one + c(0, cumsum(
     # replicate dt0 by number of measurements (total minutes/dt0)
-    rep(dt0 * 60, ndays * 24 * 60 /dt0))
+    rep(dt0 * 60, (ndays * 24 * 60 /dt0) - 1)))
 
   # interpolated dataframe
   new_data = data.frame(

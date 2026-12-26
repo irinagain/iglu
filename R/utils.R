@@ -130,6 +130,8 @@ CGMS2DayByDay <- function(data, dt0 = NULL, inter_gap = 45, tz = ""){
   if (!lubridate::is.POSIXct(data$time)){
     tr = as.character(data$time)
     data$time = as.POSIXct(tr, format='%Y-%m-%d %H:%M:%S', tz = tz)
+  } else if (tz != ""){
+    data$time = lubridate::with_tz(data$time, tzone = tz)
   }
   data = data[complete.cases(data),]
 
@@ -205,9 +207,10 @@ CGMS2DayByDay <- function(data, dt0 = NULL, inter_gap = 45, tz = ""){
   }
 
   ### Create ideal grid to interpolate over, from minimal to maximal day
-  ndays = ceiling(as.double(difftime(max(tr), min(tr), units = "days")) + 1)
-  dti = rep(dt0, ndays * 24 * 60 /dt0)
-  dti_cum = cumsum(dti)
+  actual_tz = lubridate::tz(tr)
+  ndays = as.numeric(difftime(as.Date(max(tr), tz = actual_tz), as.Date(min(tr), tz = actual_tz), units = "days")) + 1
+  dti = rep(dt0, (ndays * 24 * 60 / dt0) - 1)
+  dti_cum = c(0, cumsum(dti))
   dti_cum = lubridate::minutes(dti_cum)
 
   # Set up starting point at 00:00am on the first day
@@ -242,7 +245,7 @@ CGMS2DayByDay <- function(data, dt0 = NULL, inter_gap = 45, tz = ""){
   gd2d = matrix(new$y, nrow = ndays, byrow = TRUE)
 
   # Assign rownames that correspond to actual dates
-  actual_dates = as.Date(minD, tz = tz) + lubridate::days(0:(ndays - 1))
+  actual_dates = as.Date(minD, tz = actual_tz) + lubridate::days(0:(ndays - 1))
 
   return(list(gd2d = gd2d, actual_dates = actual_dates, dt0 = dt0))
 }

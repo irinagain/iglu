@@ -64,7 +64,7 @@ plot_agp <- function (data, LLTR = 70, ULTR = 180, smooth = TRUE,
 
   if (smooth) {
     plot_data = dplyr::tibble(
-      times_numeric = as.numeric(seq(data_ip[[3]]*60, 86400, by = data_ip[[3]]*60)),
+      times_numeric = as.numeric(seq(0, 86400 - data_ip[[3]]*60, by = data_ip[[3]]*60)),
       median = loess(quartiles[3, ]~times_numeric, span = span)$fitted,
       five = loess(quartiles[1, ]~times_numeric, span = span)$fitted,
       twentyfive = loess(quartiles[2, ]~times_numeric, span = span)$fitted,
@@ -74,7 +74,7 @@ plot_agp <- function (data, LLTR = 70, ULTR = 180, smooth = TRUE,
     )
   } else {
     plot_data = dplyr::tibble(
-      times = hms::as_hms(seq(data_ip[[3]]*60, 86400, by = data_ip[[3]]*60)),
+      times = hms::as_hms(seq(0, 86400 - data_ip[[3]]*60, by = data_ip[[3]]*60)),
       median = quartiles[3, ], five = quartiles[1, ], twentyfive = quartiles[2, ],
       seventyfive = quartiles[4, ], ninetyfive = quartiles[5, ]
     )

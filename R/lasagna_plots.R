@@ -74,7 +74,7 @@ plot_lasagna_1subject <- function(data, lasagnatype = c('unsorted', 'timesorted'
   dt0 = data_ip$dt0
   ndays = nrow(gl_by_id_ip)
   ntimes = ncol(gl_by_id_ip)
-  time_grid_hours = cumsum(rep(dt0, 24 * 60 /dt0)) / 60
+  time_grid_hours = c(0, cumsum(rep(dt0, (24 * 60 / dt0) - 1))) / 60
 
   title = ""
   ytitle = "Day"
@@ -122,7 +122,7 @@ plot_lasagna_1subject <- function(data, lasagnatype = c('unsorted', 'timesorted'
     ) +
     xlab(xtitle) +
     ylab(ytitle) +
-    scale_x_continuous(limits = c(0, 24) + c(0, 0.05), expand = c(0, 0)) +
+    scale_x_continuous(limits = c(-dt0 / 120, 24), expand = c(0, 0)) +
     scale_y_discrete(expand = c(0, 0)) +
     ggtitle(paste0(subject, title)) +
     theme(
@@ -225,7 +225,7 @@ plot_lasagna <- function(data, datatype = c("all", "average"), lasagnatype = c('
     # Combine the list of averages into the matrix form
     average24 = t(sapply(gdall, colMeans, na.rm = TRUE))
     # Time grid for 24 hour period
-    time_grid_hours = cumsum(rep(dt0, 24 * 60 /dt0)) / 60
+    time_grid_hours = c(0, cumsum(rep(dt0, (24 * 60 / dt0) - 1))) / 60
 
     # Adjust the title and sort if needed
     title = ""
@@ -263,7 +263,7 @@ plot_lasagna <- function(data, datatype = c("all", "average"), lasagnatype = c('
       ylab(ytitle) +
       ggtitle(paste0("Average glucose values for all subjects across days", title, "")) +
       xlab(xtitle) +
-      scale_x_continuous(limits = c(0, 24) + c(0, 0.05), expand = c(0, 0)) +
+      scale_x_continuous(limits = c(-dt0 / 120, 24), expand = c(0, 0)) +
       scale_y_discrete(expand = c(0, 0)) +
       scale_fill_gradientn(colors = colors, na.value = "grey50", values = scales::rescale(c(limits[1], LLTR, midpoint, ULTR, limits[2])), limits = limits)
       ggtitle(paste0(subject, title)) +
@@ -298,7 +298,7 @@ plot_lasagna <- function(data, datatype = c("all", "average"), lasagnatype = c('
     max_days = max(sapply(gdall, function(x) nrow(x)))
     max_days = min(max_days, maxd)
     nt = 24 * 60 /dt0
-    time_grid_days = rep(cumsum(rep(dt0, nt)) / (24 * 60), max_days) + rep(c(0:(max_days - 1)), each = nt)
+    time_grid_days = rep(c(0, cumsum(rep(dt0, nt - 1))) / (24 * 60), max_days) + rep(c(0:(max_days - 1)), each = nt)
     stretch_select <- function(x){
       nd = nrow(x)
       if (nd < max_days){

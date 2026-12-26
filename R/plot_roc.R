@@ -46,8 +46,8 @@ plot_roc <- function(data, subjects = NULL, timelag = 15, dt0 = NULL, inter_gap 
     dt0 = data_ip[[3]]
     day_one = lubridate::as_datetime(data_ip[[2]][1])
     ndays = length(data_ip[[2]])
-    dti = rep(dt0, ndays * 24 * 60 /dt0)
-    time_out =  day_one + lubridate::minutes(cumsum(dti))
+    dti = rep(dt0, (ndays * 24 * 60 /dt0) - 1)
+    time_out =  day_one + lubridate::minutes(c(0, cumsum(dti)))
     return(time_out)
   }
 
