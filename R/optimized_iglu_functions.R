@@ -50,7 +50,7 @@ optimized_iglu_functions <- function(data, dt0 = NULL, inter_gap = 45, tz = "", 
 
       dt0 = .data_ip$dt0
 
-      day <- rep(.data_ip$actual_dates, 1440/dt0)
+      day <- rep(.data_ip$actual_dates, each = 1440/dt0)
       gl <- as.vector(t(.data_ip$gd2d))
 
       temp_df = cbind.data.frame(day, gl) %>%
@@ -116,16 +116,15 @@ optimized_iglu_functions <- function(data, dt0 = NULL, inter_gap = 45, tz = "", 
       return((sum(added_length, na.rm = T)/sum(base_length, na.rm = T) - 1) * 100)
     }
 
-    mag_single_O <- function(.data_ip) {
-      n = 60
+    mag_single_O <- function(data, inter_gap = 45, tz = "") {
+      # mag() uses raw readings by default, so pass those instead of the interpolated grid
+      if (!lubridate::is.POSIXct(data$time)){
+        data$time = as.POSIXct(as.character(data$time), format='%Y-%m-%d %H:%M:%S', tz = tz)
+      }
+      data = data[complete.cases(data),]
+      data = data[order(data$time),]
 
-      data_ip = .data_ip
-      idx = seq(1, ncol(data_ip[[1]]), by = round(n/data_ip[[3]]))
-      idx_gl = as.vector(t(data_ip[[1]][, idx]))
-      mag = sum(abs(diff(idx_gl)), na.rm = TRUE)/
-        (length(na.omit(idx_gl))*n/60)
-
-      return(mag)
+      return(mag(data, max_gap = inter_gap)$MAG)
     }
 
     modd_single_O <- function(.data_ip, lag = 1) {
@@ -212,7 +211,7 @@ optimized_iglu_functions <- function(data, dt0 = NULL, inter_gap = 45, tz = "", 
     outrow[7] = auc_single_O(.data_ip)
 
     ## MAG
-    outrow[8] = mag_single_O(.data_ip)
+    outrow[8] = mag_single_O(data, inter_gap = inter_gap, tz = tz)
 
     ## SD Measures
     outrow[9] = SdW(.data_ip)
