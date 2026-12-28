@@ -1,3 +1,6 @@
+# iglu 4.5.6
+* Fixed MAG and AUC output for iglu::all_metrics to match mag() and auc()
+
 # iglu 4.5.5
 * Fixed bug in internal auc_single() function stacking days incorrectly
 
